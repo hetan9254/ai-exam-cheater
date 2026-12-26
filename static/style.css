@@ -1,0 +1,13 @@
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#0d1114;color:#e8eef0}
+header{padding:16px 20px;border-bottom:1px solid #243038}h1{margin:0;font-size:22px}header p{margin:0;color:#93a4ab}
+main{display:grid;grid-template-columns:2fr 1fr;gap:20px;padding:20px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}textarea{width:100%}#question{flex:1}
+button,select,input,textarea{font:inherit;background:#1a2328;color:inherit;border:1px solid #33444d;border-radius:6px;padding:6px 10px;max-width:100%}
+button{cursor:pointer}input[type=number]{width:80px}a{color:#2ec4a0}
+canvas{width:100%;background:#000;border-radius:8px}
+ul{list-style:none;padding:0}li{border:1px solid #33444d;border-radius:8px;padding:10px;margin-bottom:10px}
+li img{max-width:100%;border-radius:4px}li button{margin-right:8px}
+li.confirmed{border-color:#ff5a5f}li.dismissed{opacity:.5}

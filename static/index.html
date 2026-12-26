@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExamWatch</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header><h1>ExamWatch</h1><p>Flags behaviour for a person to review. A flag is not proof of cheating.</p></header>
+  <main>
+    <section>
+      <div class="row">
+        <input type="file" id="file" accept="video/*">
+        <button id="play">Analyse video</button>
+        <button id="camera">Use camera</button>
+        <button id="stop">Stop</button>
+        <button id="pause">Pause flagging</button>
+      </div>
+      <div class="row">
+        <label>Head-turn threshold <input type="number" id="yaw" step="0.02" min="0.1" max="1"></label>
+        <label>Hold (seconds) <input type="number" id="hold" step="0.5" min="0.5" max="10"></label>
+      </div>
+      <p id="status" role="status">Choose a video or use the camera.</p>
+      <video id="video" muted playsinline hidden></video>
+      <canvas id="canvas"></canvas>
+      <h2>Students</h2>
+      <form id="addStudent" class="row">
+        <input name="roll_no" placeholder="Roll number" required>
+        <input name="name" placeholder="Name" required>
+        <input name="course" placeholder="Course">
+        <input name="seat" placeholder="Seat">
+        <button>Save student</button>
+      </form>
+      <ul id="students"></ul>
+    </section>
+    <section>
+      <h2>Review</h2>
+      <div class="row">
+        <select id="sessions" aria-label="Session"></select>
+        <a id="export" hidden>Export CSV</a>
+        <button id="remove" hidden>Delete session</button>
+      </div>
+      <div class="row">
+        <input id="question" placeholder="Ask: phone flags after 30 seconds" aria-label="Search flags">
+        <button id="ask">Search</button><button id="clear">Clear</button>
+      </div>
+      <p id="askText"></p>
+      <button id="report">Write AI report</button>
+      <pre id="reportText"></pre>
+      <ul id="events"></ul>
+      <h2>Malpractice register</h2>
+      <a href="/api/malpractice.csv">Download register (CSV)</a>
+      <ul id="register"></ul>
+      <h2>API keys</h2>
+      <p id="llmStatus"></p>
+      <form id="addKey" class="row">
+        <input name="label" placeholder="Used by (e.g. college portal)" required>
+        <select name="scope" aria-label="Permission"><option value="read">Read register</option><option value="flag">Raise flags</option></select>
+        <input name="days" type="number" value="30" min="1" max="365" aria-label="Valid days">
+        <button>Create key</button>
+      </form>
+      <pre id="newKey"></pre>
+      <ul id="keys"></ul>
+      <h2>Copied answer check</h2>
+      <textarea id="answers" rows="6" placeholder="One answer per line&#10;Roll 1: answer text&#10;Roll 2: answer text"></textarea>
+      <button id="compare">Compare</button>
+      <pre id="pairs"></pre>
+    </section>
+  </main>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
